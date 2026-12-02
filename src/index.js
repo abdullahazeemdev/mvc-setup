@@ -3,6 +3,7 @@ import dotenv from "dotenv";
 import mongoose from "mongoose";
 import authRoutes from "./routes/authroutes.js";
 import connectDB from "./db/db.js";
+import userRoutes from "./routes/userRoutes.js";
 
 dotenv.config();
 const app = express();
@@ -27,6 +28,10 @@ app.get("/api/health", (req, res) => {
 // authentication
 
 app.use("/api/auth", authRoutes);
+
+// all users
+
+app.use("/api/users", userRoutes)
 
 app.listen(PORT, () => {
   console.log(`server is listning on port ${PORT}`);
